@@ -122,95 +122,113 @@
 // Console.WriteLine(FindIndex(scores, 60));
 // Console.WriteLine(FindIndex(scores, 100));
 
-int[] scores = new int[7];
+// int[] scores = new int[7];
 
 
-for (int i = 0; i < scores.Length; i++)
-{
-    Console.Write($"Результат {i + 1}: ");
-    scores[i] = Convert.ToInt32(Console.ReadLine());
-}
+// for (int i = 0; i < scores.Length; i++)
+// {
+//     Console.Write($"Результат {i + 1}: ");
+//     scores[i] = Convert.ToInt32(Console.ReadLine());
+// }
 
-int FindMax(int[] numbers)
-{
-    int max = numbers[0];
+// int FindMax(int[] numbers)
+// {
+//     int max = numbers[0];
 
-    for (int i = 1; i < numbers.Length; i++)
-    {
-        if (numbers[i] > max)
-        {
-            max = numbers[i];
-        }
-    }
+//     for (int i = 1; i < numbers.Length; i++)
+//     {
+//         if (numbers[i] > max)
+//         {
+//             max = numbers[i];
+//         }
+//     }
 
-    return max;
-}
+//     return max;
+// }
 
-int FindMin(int[] numbers)
-{
-    int min = numbers[0];
+// int FindMin(int[] numbers)
+// {
+//     int min = numbers[0];
 
-    foreach (int number in numbers)
-    {
-        if (number < min)
-        {
-            min = number;
-        }
-    }
+//     foreach (int number in numbers)
+//     {
+//         if (number < min)
+//         {
+//             min = number;
+//         }
+//     }
 
-    return min;
-}
+//     return min;
+// }
 
-int SumArray(int[] numbers)
+// int SumArray(int[] numbers)
+// {
+//     int sum = 0;
+
+//     foreach (int number in numbers)
+//     {
+//         sum += number;
+//     }
+
+//     return sum;
+// }
+
+// int CountAtLeast(int[] numbers, int limit)
+// {
+//     int count = 0;
+
+//     foreach (int number in numbers)
+//     {
+//         if (number >= limit)
+//         {
+//             count++;
+//         }
+//     }
+
+//     return count;
+// }
+
+// int FindIndex(int[] numbers, int target)
+// {
+//     for (int i = 0; i < numbers.Length; i++)
+//     {
+//         if (numbers[i] == target)
+//         {
+//             Console.WriteLine("Первый индекс: ");
+//             return i;
+//         }
+//     }
+//     Console.Write("Результат не найден: ");
+//     return -1;
+    
+// }
+
+// Console.Write("Сумма равна: ");
+// Console.WriteLine(SumArray(scores));
+// Console.Write("Минимум равен: ");
+// Console.WriteLine(FindMin(scores));
+// Console.Write("Максимум равен: ");
+// Console.WriteLine(FindMax(scores));
+// Console.Write("Количество результатов +50: ");
+// Console.WriteLine(CountAtLeast(scores, 50));
+// Console.Write("Введите искомый индеекс: ");
+// int pon = int.Parse(Console.ReadLine());
+// Console.WriteLine(FindIndex(scores, pon));
+
+int SumArray(int[] values)
 {
     int sum = 0;
-
-    foreach (int number in numbers)
+    foreach (int number in values)
     {
         sum += number;
     }
-
     return sum;
 }
 
-int CountAtLeast(int[] numbers, int limit)
+double CalculateAverage(int[] numbers)
 {
-    int count = 0;
-
-    foreach (int number in numbers)
-    {
-        if (number >= limit)
-        {
-            count++;
-        }
-    }
-
-    return count;
+    return (double)SumArray(numbers) / numbers.Length;
 }
 
-int FindIndex(int[] numbers, int target)
-{
-    for (int i = 0; i < numbers.Length; i++)
-    {
-        if (numbers[i] == target)
-        {
-            Console.WriteLine("Первый индекс: ");
-            return i;
-        }
-    }
-    Console.Write("Результат не найден: ");
-    return -1;
-    
-}
-
-Console.Write("Сумма равна: ");
-Console.WriteLine(SumArray(scores));
-Console.Write("Минимум равен: ");
-Console.WriteLine(FindMin(scores));
-Console.Write("Максимум равен: ");
-Console.WriteLine(FindMax(scores));
-Console.Write("Количество результатов +50: ");
-Console.WriteLine(CountAtLeast(scores, 50));
-Console.Write("Введите искомый индеекс: ");
-int pon = int.Parse(Console.ReadLine());
-Console.WriteLine(FindIndex(scores, pon));
+int[] values = { 1, 2 };
+Console.WriteLine(CalculateAverage(values));
